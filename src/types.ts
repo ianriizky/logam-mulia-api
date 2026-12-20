@@ -1,4 +1,5 @@
 export type Bindings = {
+  API_BEARER_TOKEN?: string
   /** Single Jina key (legacy). Used when `JINA_API_KEYS` is empty. */
   JINA_API_KEY?: string
   /** Comma- or newline-separated Jina API keys; tried in order on 401/402/403. */

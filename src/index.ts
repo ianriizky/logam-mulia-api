@@ -2,6 +2,7 @@ import type { Bindings } from './types'
 
 import { OpenAPIHono } from '@hono/zod-openapi'
 import { Scalar } from '@scalar/hono-api-reference'
+import { bearerAuth } from 'hono/bearer-auth'
 import { cors } from 'hono/cors'
 
 import healthRoute from './features/health'
@@ -13,15 +14,31 @@ import { listSourcesRoute, historyRoute } from './lib/openapi-helpers'
 
 const app = new OpenAPIHono<{ Bindings: Bindings }>()
 
+app.openAPIRegistry.registerComponent('securitySchemes', 'BearerAuth', {
+  type: 'http',
+  scheme: 'bearer',
+  description: 'Token statis dari API_BEARER_TOKEN.',
+})
+
 app.use(
   '*',
   cors({
     origin: '*',
     allowMethods: ['GET', 'OPTIONS'],
-    allowHeaders: ['Content-Type'],
+    allowHeaders: ['Content-Type', 'Authorization'],
     maxAge: 86400,
   }),
 )
+
+app.use('/api/prices/*', async (c, next) => {
+  if (!c.env?.API_BEARER_TOKEN) return c.json({ error: 'Authentication is not configured' }, 503)
+  return bearerAuth<{ Bindings: Bindings }>({ token: c.env.API_BEARER_TOKEN })(c, next)
+})
+
+app.use('/api/news/*', async (c, next) => {
+  if (!c.env?.API_BEARER_TOKEN) return c.json({ error: 'Authentication is not configured' }, 503)
+  return bearerAuth<{ Bindings: Bindings }>({ token: c.env.API_BEARER_TOKEN })(c, next)
+})
 
 app.route('/', rootRoute)
 app.route('/health', healthRoute)

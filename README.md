@@ -41,6 +41,14 @@ Dokumentasi interaktif OpenAPI 3.0 (auto-generated via `@hono/zod-openapi`) ters
 - **Scalar API Reference:** [`/api/docs`](https://logam-mulia-api.iamutaki.workers.dev/api/docs)
 - **OpenAPI JSON:** [`/api/docs/json`](https://logam-mulia-api.iamutaki.workers.dev/api/docs/json)
 
+## Autentikasi
+
+Endpoint `/api/prices` dan `/api/news` memerlukan header `Authorization: Bearer <token>`. Atur `API_BEARER_TOKEN` di `.env` untuk pengembangan lokal. Wrangler membaca `.dev.vars` jika file tersebut tersedia. Untuk deployment Cloudflare, simpan nilai yang sama sebagai secret Worker dengan `wrangler secret put API_BEARER_TOKEN`. Jika token belum diatur, endpoint mengembalikan HTTP 503. Root, `/health`, dan dokumentasi tetap publik.
+
+```bash
+curl -H "Authorization: Bearer $API_BEARER_TOKEN" http://localhost:8787/api/prices
+```
+
 ## Endpoint yang Tersedia
 
 | Source           | Status | Endpoint Terkini                                                                                | Endpoint History                                                                                                | Cached |

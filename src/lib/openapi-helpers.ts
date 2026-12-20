@@ -12,6 +12,7 @@ import {
 export const listSourcesRoute = createRoute({
   method: 'get',
   path: '/api/prices',
+  security: [{ BearerAuth: [] }],
   request: {},
   responses: {
     200: {
@@ -26,6 +27,7 @@ export function createPriceSourceRoute() {
   return createRoute({
     method: 'get',
     path: '/',
+    security: [{ BearerAuth: [] }],
     request: {
       query: z.object({
         refresh: z.enum(['true']).optional().openapi({
@@ -50,6 +52,7 @@ export function createPriceSourceRoute() {
 export const historyRoute = createRoute({
   method: 'get',
   path: '/api/prices/{source}/history',
+  security: [{ BearerAuth: [] }],
   request: {
     params: z.object({
       source: z.string().openapi({ description: 'Nama sumber' }),
@@ -95,6 +98,7 @@ export const historyRoute = createRoute({
 export const listNewsSourcesRoute = createRoute({
   method: 'get',
   path: '/api/news',
+  security: [{ BearerAuth: [] }],
   request: {},
   responses: {
     200: {
@@ -109,6 +113,7 @@ export function createNewsSourceRoute() {
   return createRoute({
     method: 'get',
     path: '/',
+    security: [{ BearerAuth: [] }],
     request: {},
     responses: {
       200: {
@@ -128,6 +133,7 @@ export function createNewsDetailRoute() {
   return createRoute({
     method: 'get',
     path: '/detail',
+    security: [{ BearerAuth: [] }],
     request: {
       query: z.object({
         url: z.string().openapi({ description: 'URL artikel yang akan di-scrape' }),

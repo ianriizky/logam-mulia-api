@@ -16,14 +16,14 @@ describe('CORS middleware', () => {
       headers: {
         Origin: 'https://example.com',
         'Access-Control-Request-Method': 'GET',
-        'Access-Control-Request-Headers': 'content-type',
+        'Access-Control-Request-Headers': 'content-type,authorization',
       },
     })
 
     expect(res.status).toBe(204)
     expect(res.headers.get('Access-Control-Allow-Origin')).toBe('*')
     expect(res.headers.get('Access-Control-Allow-Methods')).toBe('GET,OPTIONS')
-    expect(res.headers.get('Access-Control-Allow-Headers')).toBe('Content-Type')
+    expect(res.headers.get('Access-Control-Allow-Headers')).toBe('Content-Type,Authorization')
     expect(res.headers.get('Access-Control-Max-Age')).toBe('86400')
   })
 

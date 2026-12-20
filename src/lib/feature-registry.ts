@@ -83,7 +83,7 @@ export function registerPriceFeatures(
 					json.data = { ...(json.data as Record<string, unknown>), ...meta };
 				}
 
-				c.res = c.json(json);
+				c.res = new Response(JSON.stringify(json), c.res);
 			} catch {
 				// non-JSON response, skip metadata injection
 			}

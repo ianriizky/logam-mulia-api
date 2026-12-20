@@ -19,14 +19,14 @@
     "db:d1:create": "wrangler d1 create logam-mulia-daily",
     "db:d1:migrate:local": "wrangler d1 migrations apply logam_mulia_db --local",
     "db:d1:migrate:remote": "wrangler d1 migrations apply logam_mulia_db --remote",
-    "db:d1:migrate": "npm run db:d1:migrate:local && npm run db:d1:migrate:remote",
+    "db:d1:migrate": "bun run db:d1:migrate:local && bun run db:d1:migrate:remote",
     "db:d1:reset-data:local": "wrangler d1 execute logam_mulia_db --local --file=./scripts/d1-reset-migrations.sql",
     "db:d1:reset-data:remote": "wrangler d1 execute logam_mulia_db --remote --file=./scripts/d1-reset-migrations.sql",
-    "db:d1:reset-and-migrate:local": "npm run db:d1:reset-data:local && npm run db:d1:migrate:local",
-    "db:d1:reset-and-migrate:remote": "npm run db:d1:reset-data:remote && npm run db:d1:migrate:remote",
+    "db:d1:reset-and-migrate:local": "bun run db:d1:reset-data:local && bun run db:d1:migrate:local",
+    "db:d1:reset-and-migrate:remote": "bun run db:d1:reset-data:remote && bun run db:d1:migrate:remote",
     "db:d1:fresh-local": "rm -rf .wrangler/state/v3/d1 && wrangler d1 migrations apply logam_mulia_db --local",
-    "db:reset-remote": "npm run db:turso:reset-remote && npm run db:d1:reset-and-migrate:remote",
-    "db:migrate": "npm run db:turso:push && npm run db:d1:migrate"
+    "db:reset-remote": "bun run db:turso:reset-remote && bun run db:d1:reset-and-migrate:remote",
+    "db:migrate": "bun run db:turso:push && bun run db:d1:migrate"
   },
   "repository": {
     "type": "git",
@@ -46,21 +46,21 @@
   "homepage": "https://github.com/ibnulmutaki/logam-mulia-api#readme",
   "description": "Logam Mulia API - Cloudflare Workers dengan Hono framework",
   "devDependencies": {
-    "@cloudflare/vitest-pool-workers": "^0.15.2",
-    "@cloudflare/workers-types": "^4.20260501.1",
-    "@types/node": "^25.6.0",
-    "drizzle-kit": "^0.31.10",
-    "tsx": "^4.21.0",
-    "typescript": "^6.0.3",
-    "vitest": "^4.1.5",
-    "wrangler": "^4.87.0"
+    "@cloudflare/vitest-plugin": "^1.13.0",
+    "@cloudflare/workers-types": "^5.20261217.1",
+    "@types/node": "^26.6.12",
+    "drizzle-kit": "^0.31.11",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.176.0"
   },
   "dependencies": {
-    "@hono/zod-openapi": "^0.19.10",
-    "@libsql/client": "^0.17.3",
-    "@scalar/hono-api-reference": "^0.10.16",
+    "@hono/zod-openapi": "^1.6.4",
+    "@libsql/client": "^0.18.0",
+    "@scalar/hono-api-reference": "^0.12.34",
     "cheerio": "^1.2.0",
-    "drizzle-orm": "^0.45.2",
-    "hono": "^4.12.16"
+    "drizzle-orm": "^0.45.4",
+    "hono": "^5.0.3"
   }
 }

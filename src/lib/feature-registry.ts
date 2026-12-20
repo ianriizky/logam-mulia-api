@@ -31,6 +31,7 @@ export interface PriceFeatureModule {
 // --- Price feature imports ---
 // To add a new price source: (1) create src/features/api/prices/{name}/, (2) add one import + one entry below.
 import * as anekalogam from '../features/api/prices/anekalogam';
+import * as antaremas from '../features/api/prices/antaremas';
 import * as bankbsi from '../features/api/prices/bankbsi';
 import * as brankaslm from '../features/api/prices/brankaslm';
 import * as cermati from '../features/api/prices/cermati';
@@ -51,7 +52,7 @@ import * as sampoernagold from '../features/api/prices/sampoernagold';
 import * as treasury from '../features/api/prices/treasury';
 
 const priceModules: PriceFeatureModule[] = [
-	anekalogam, bankbsi, brankaslm, cermati, emasku, galeri24,
+	anekalogam, antaremas, bankbsi, brankaslm, cermati, emasku, galeri24,
 	hargaemasCom, hargaemasNet, hargaemasOrg, hartadinataabadi,
 	indogold, kursdolar, lakuemas, logammulia, pegadaian, pluang,
 	sakumas, sampoernagold, treasury,

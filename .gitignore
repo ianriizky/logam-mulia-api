@@ -4,6 +4,7 @@ dist
 .env
 .env.local
 .wrangler
+wrangler.toml
 .dev.vars
 *.log
 .DS_Store

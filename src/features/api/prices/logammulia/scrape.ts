@@ -58,6 +58,28 @@ export function parseLogamMuliaTable(markdown: string): LogamMuliaRow[] {
 	return rows;
 }
 
+function parsePriceList(markdown: string): LogamMuliaRow[] {
+	const lines = markdown.split('\n').map((line) => line.trim()).filter(Boolean);
+	const rows: LogamMuliaRow[] = [];
+	for (let i = 0; i < lines.length; i++) {
+		const section = lines[i];
+		if (section !== 'Emas Batangan' && section !== 'Perak Batangan') continue;
+		if (lines[i + 1] !== 'Daftar Harga' || lines[i + 2] !== 'Berat' || lines[i + 3] !== 'Harga Dasar' || !/^Harga .*P(?:Ph|PN)/i.test(lines[i + 4] ?? '')) continue;
+		i += 5;
+		while (i + 2 < lines.length) {
+			const weight = lines[i].match(/^(\d+(?:\.\d+)?)\s*gr$/i);
+			const base = lines[i + 1].match(/^Rp\s*([\d,.]+)$/i);
+			const taxed = lines[i + 2].match(/^Rp\s*([\d,.]+)$/i);
+			if (!weight || !base || !taxed) break;
+			const sellPrice = parseCurrency(base[1]);
+			if (sellPrice > 0 && Number(weight[1]) > 0) rows.push({ material: section === 'Emas Batangan' ? 'gold' : 'silver', materialType: section, weight: Number(weight[1]), weightUnit: 'gr', sellPrice, buybackPrice: null });
+			i += 3;
+		}
+		i--;
+	}
+	return rows;
+}
+
 export type LogamMuliaFetchOrCacheScrapeResult = {
 	success: boolean;
 	data?: unknown;
@@ -82,6 +104,7 @@ export async function scrapeLogamMuliaForFetchOrCache(
 		const scraper = new JinaScraper(resolveJinaApiKeys(env));
 		const { text } = await scraper.fetch(logammuliaConfig.url, options);
 		const rows = parseLogamMuliaTable(text);
+		if (rows.length === 0) rows.push(...parsePriceList(text));
 
 		if (rows.length === 0) {
 			return { success: false, error: 'No prices found in page content', timestamp, source: logammuliaConfig.name, currency: logammuliaConfig.currency };

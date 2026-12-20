@@ -83,7 +83,7 @@ export const logammuliaConfig: ScrapingConfig<
 	urlHomepage: 'https://www.logammulia.com',
 	engine: 'cheerio',
 	currency: 'IDR',
-	url: 'https://www.logammulia.com/harga-emas-hari-ini',
+	url: 'https://logammulia.com/harga-emas',
 	active: true,
 	items: [
 		...Array.from({ length: 12 }, (_, i) => makeItem(3 + i, SECTION_GOLD.emasBatangan)),

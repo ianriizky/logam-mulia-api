@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import app from '../../../src/features/api/prices/logammulia/route';
+import mainApp from '../../../src/index';
 
 global.fetch = vi.fn();
 
@@ -94,6 +95,25 @@ Harga di-update setiap hari pkl. 08.30 WIB
 
 		expect(result.success).toBe(false);
 		expect(result.error).toContain('Network error');
+	});
+
+	it('parses base prices by weight from the current price page', async () => {
+		vi.mocked(global.fetch).mockResolvedValueOnce(new Response(`Emas Batangan\n\nDaftar Harga\n\nBerat\n\nHarga Dasar\n\nHarga (+Pajak PPh 0.25%)\n\n0.5 gr\n\nRp 1,279,000\n\nRp 1,282,198\n\n1 gr\n\nRp 2,458,000\n\nRp 2,464,145\n\nPerak Batangan\n\nDaftar Harga\n\nBerat\n\nHarga Dasar\n\nHarga Sudah Termasuk PPN 11%\n\n250 gr\n\nRp 7,925,000\n\nRp 8,796,750\n\nGift Series\n\nDaftar Harga`));
+		const res = await app.request('/', undefined, {});
+		const result = await res.json();
+		expect(result.data).toMatchObject([
+			{ material: 'gold', materialType: 'Emas Batangan', weight: 0.5, sellPrice: 1279000, buybackPrice: null },
+			{ material: 'gold', materialType: 'Emas Batangan', weight: 1, sellPrice: 2458000, buybackPrice: null },
+			{ material: 'silver', materialType: 'Perak Batangan', weight: 250, sellPrice: 7925000, buybackPrice: null },
+		]);
+		expect(vi.mocked(global.fetch).mock.calls[0][0]).toBe('https://r.jina.ai/https://logammulia.com/harga-emas');
+	});
+
+	it('preserves the error status through the registered API route', async () => {
+		vi.mocked(global.fetch).mockResolvedValue(new Response('No prices'));
+		const res = await mainApp.request('/api/prices/logammulia', undefined, {});
+		expect(res.status).toBe(500);
+		expect(await res.json()).toMatchObject({ success: false, error: 'No prices found in page content' });
 	});
 
 	it('handles Jina HTTP error', async () => {

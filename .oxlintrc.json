@@ -1,0 +1,49 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["import", "oxc", "typescript", "unicorn"],
+  "jsPlugins": ["./oxlint-plugin/index.mjs"],
+  "env": {
+    "worker": true,
+    "node": true,
+    "es2022": true
+  },
+  "categories": {
+    "correctness": "error"
+  },
+  "options": {
+    "typeAware": true
+  },
+  "rules": {
+    "no-unused-vars": [
+      "error",
+      {
+        "fix": {
+          "imports": "safe-fix",
+          "variables": "off"
+        }
+      }
+    ],
+    "oxlint-plugin/padding-around-multiline-statements": "error",
+    "typescript/no-explicit-any": "warn",
+    "typescript/no-empty-object-type": "warn",
+    "typescript/no-unnecessary-type-assertion": "off",
+    "typescript/no-non-null-assertion": "warn",
+    "typescript/no-dynamic-delete": "warn",
+    "typescript/no-import-type-side-effects": "error",
+    "typescript/ban-ts-comment": "error",
+    "typescript/ban-types": "error",
+    "typescript/no-require-imports": "warn",
+    "typescript/prefer-namespace-keyword": "error",
+    "typescript/triple-slash-reference": "error",
+    "typescript/no-var-requires": "error",
+    "typescript/no-misused-new": "error",
+    "typescript/no-duplicate-enum-values": "error",
+    "typescript/no-extra-non-null-assertion": "error",
+    "typescript/no-non-null-asserted-optional-chain": "warn",
+    "typescript/no-redundant-type-constituents": "warn",
+    "typescript/no-useless-empty-export": "error",
+    "typescript/no-wrapper-object-types": "error",
+    "typescript/prefer-as-const": "error"
+  },
+  "ignorePatterns": [".agents/", ".claude/", "dist/", ".wrangler/", "migrations/turso/meta/"]
+}

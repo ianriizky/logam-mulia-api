@@ -1,20 +1,21 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { CheerioScraper, parseCurrency } from '../../../src/lib';
-import { cermatiConfig } from '../../../src/features/api/prices/cermati/config';
+import { beforeEach, describe, expect, it, vi } from 'vitest'
+
+import { cermatiConfig } from '@/features/api/prices/cermati/config'
+import { CheerioScraper, parseCurrency } from '@/lib'
 
 function isArrayData<T>(data: T | T[] | undefined): data is T[] {
-	return Array.isArray(data);
+  return Array.isArray(data)
 }
 
-global.fetch = vi.fn();
+global.fetch = vi.fn()
 
 describe('Cermati Unit Tests', () => {
-	beforeEach(() => {
-		vi.resetAllMocks();
-	});
+  beforeEach(() => {
+    vi.resetAllMocks()
+  })
 
-	it('should parse 0.5 gram Antam price from table', async () => {
-		const mockHtml = `
+  it('should parse 0.5 gram Antam price from table', async () => {
+    const mockHtml = `
       <html>
         <body>
           <article itemprop="articleBody">
@@ -33,37 +34,38 @@ describe('Cermati Unit Tests', () => {
           </article>
         </body>
       </html>
-    `;
+    `
 
-		vi.mocked(global.fetch).mockResolvedValueOnce({
-			ok: true,
-			status: 200,
-			text: async () => mockHtml,
-		} as Response);
+    vi.mocked(global.fetch).mockResolvedValueOnce({
+      ok: true,
+      status: 200,
+      text: async () => mockHtml,
+    } as Response)
 
-		const scraper = new CheerioScraper('cermati', cermatiConfig);
-		const result = await scraper.scrape((raw) => ({
-			material: raw.material || 'gold',
-			materialType: raw.materialType || 'unknown',
-			buybackPrice: parseCurrency(raw.buybackPrice),
-			sellPrice: parseCurrency(raw.sellPrice),
-			weight: raw.weight ? Number(raw.weight) : 1,
-			weightUnit: raw.weightUnit || 'gr',
-		}));
+    const scraper = new CheerioScraper('cermati', cermatiConfig)
 
-		expect(result.success).toBe(true);
-		expect(result.source).toBe('cermati');
-		expect(isArrayData(result.data)).toBe(true);
+    const result = await scraper.scrape((raw) => ({
+      material: raw.material || 'gold',
+      materialType: raw.materialType || 'unknown',
+      buybackPrice: parseCurrency(raw.buybackPrice),
+      sellPrice: parseCurrency(raw.sellPrice),
+      weight: raw.weight ? Number(raw.weight) : 1,
+      weightUnit: raw.weightUnit || 'gr',
+    }))
 
-		if (!isArrayData(result.data) || result.data.length === 0) {
-			throw new Error('Expected non-empty array data');
-		}
+    expect(result.success).toBe(true)
+    expect(result.source).toBe('cermati')
+    expect(isArrayData(result.data)).toBe(true)
 
-		const firstItem = result.data[0];
-		expect(firstItem.material).toBe('gold');
-		expect(firstItem.sellPrice).toBe(1434500);
-		expect(firstItem.buybackPrice).toBe(0);
-		expect(firstItem.weight).toBe(0.5);
-		expect(firstItem.weightUnit).toBe('gr');
-	});
-});
+    if (!isArrayData(result.data) || result.data.length === 0) {
+      throw new Error('Expected non-empty array data')
+    }
+
+    const firstItem = result.data[0]
+    expect(firstItem.material).toBe('gold')
+    expect(firstItem.sellPrice).toBe(1434500)
+    expect(firstItem.buybackPrice).toBe(0)
+    expect(firstItem.weight).toBe(0.5)
+    expect(firstItem.weightUnit).toBe('gr')
+  })
+})

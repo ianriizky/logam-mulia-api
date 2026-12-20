@@ -1,12 +1,13 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { CheerioScraper, parseCurrency } from '../../../src/lib';
-import { kursdolarConfig } from '../../../src/features/api/prices/kursdolar/config';
+import { beforeEach, describe, expect, it, vi } from 'vitest'
+
+import { kursdolarConfig } from '@/features/api/prices/kursdolar/config'
+import { CheerioScraper, parseCurrency } from '@/lib'
 
 function isArrayData<T>(data: T | T[] | undefined): data is T[] {
-	return Array.isArray(data);
+  return Array.isArray(data)
 }
 
-global.fetch = vi.fn();
+global.fetch = vi.fn()
 
 /**
  * Struktur selaras dengan halaman AMP / HTML aktual kurs.dollar.web.id:
@@ -14,7 +15,7 @@ global.fetch = vi.fn();
  * tabel spot, small, iklan, hr, h2 BSI, **tabel BSI** (`table:nth-child(6)`).
  */
 function buildKursdolarMockHtml(): string {
-	return `
+  return `
 <!DOCTYPE html>
 <html lang="id">
 <head><meta charset="utf-8"><title>Harga Emas dan Logam Mulia Hari Ini</title></head>
@@ -65,59 +66,62 @@ function buildKursdolarMockHtml(): string {
 </div>
 </body>
 </html>
-    `;
+    `
 }
 
 describe('Kursdolar Unit Tests', () => {
-	beforeEach(() => {
-		vi.resetAllMocks();
-	});
+  beforeEach(() => {
+    vi.resetAllMocks()
+  })
 
-	it('should parse BSI per-gram row (Harga Jual / Harga Beli) from nested table', async () => {
-		const mockHtml = buildKursdolarMockHtml();
+  it('should parse BSI per-gram row (Harga Jual / Harga Beli) from nested table', async () => {
+    const mockHtml = buildKursdolarMockHtml()
 
-		vi.mocked(global.fetch).mockResolvedValueOnce({
-			ok: true,
-			status: 200,
-			text: async () => mockHtml,
-		} as Response);
+    vi.mocked(global.fetch).mockResolvedValueOnce({
+      ok: true,
+      status: 200,
+      text: async () => mockHtml,
+    } as Response)
 
-		const scraper = new CheerioScraper('kursdolar', kursdolarConfig);
-		const result = await scraper.scrape((raw) => ({
-			material: raw.material || 'gold',
-			materialType: raw.materialType || 'unknown',
-			buybackPrice: parseCurrency(raw.buybackPrice),
-			sellPrice: parseCurrency(raw.sellPrice),
-			weight: raw.weight ? Number(raw.weight) : 1,
-			weightUnit: raw.weightUnit || 'gr',
-		}));
+    const scraper = new CheerioScraper('kursdolar', kursdolarConfig)
 
-		expect(result.success).toBe(true);
-		expect(result.source).toBe('kursdolar');
-		expect(result.currency).toBe('IDR');
-		expect(isArrayData(result.data)).toBe(true);
+    const result = await scraper.scrape((raw) => ({
+      material: raw.material || 'gold',
+      materialType: raw.materialType || 'unknown',
+      buybackPrice: parseCurrency(raw.buybackPrice),
+      sellPrice: parseCurrency(raw.sellPrice),
+      weight: raw.weight ? Number(raw.weight) : 1,
+      weightUnit: raw.weightUnit || 'gr',
+    }))
 
-		if (!isArrayData(result.data) || result.data.length === 0) {
-			throw new Error('Expected non-empty array data');
-		}
+    expect(result.success).toBe(true)
+    expect(result.source).toBe('kursdolar')
+    expect(result.currency).toBe('IDR')
+    expect(isArrayData(result.data)).toBe(true)
 
-		const { items } = kursdolarConfig;
-		if (!items?.length) {
-			throw new Error('kursdolarConfig.items must be a non-empty array');
-		}
-		expect(result.data.length).toBe(items.length);
+    if (!isArrayData(result.data) || result.data.length === 0) {
+      throw new Error('Expected non-empty array data')
+    }
 
-		const firstItem = result.data[0];
-		expect(firstItem.material).toBe('gold');
-		expect(firstItem.materialType).toBe('Emas Bank BSI');
-		expect(firstItem.sellPrice).toBe(882000);
-		expect(firstItem.buybackPrice).toBe(988428);
-		expect(firstItem.weight).toBe(1);
-		expect(firstItem.weightUnit).toBe('gr');
+    const { items } = kursdolarConfig
 
-		const row2_5g = result.data[2];
-		expect(row2_5g.weight).toBe(2.5);
-		expect(row2_5g.sellPrice).toBe(2252500);
-		expect(row2_5g.buybackPrice).toBe(2486138);
-	});
-});
+    if (!items?.length) {
+      throw new Error('kursdolarConfig.items must be a non-empty array')
+    }
+
+    expect(result.data.length).toBe(items.length)
+
+    const firstItem = result.data[0]
+    expect(firstItem.material).toBe('gold')
+    expect(firstItem.materialType).toBe('Emas Bank BSI')
+    expect(firstItem.sellPrice).toBe(882000)
+    expect(firstItem.buybackPrice).toBe(988428)
+    expect(firstItem.weight).toBe(1)
+    expect(firstItem.weightUnit).toBe('gr')
+
+    const row2_5g = result.data[2]
+    expect(row2_5g.weight).toBe(2.5)
+    expect(row2_5g.sellPrice).toBe(2252500)
+    expect(row2_5g.buybackPrice).toBe(2486138)
+  })
+})

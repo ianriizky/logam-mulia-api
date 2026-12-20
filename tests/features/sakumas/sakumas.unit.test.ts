@@ -1,20 +1,21 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { CheerioScraper, parseCurrency } from '../../../src/lib';
-import { sakumasConfig } from '../../../src/features/api/prices/sakumas/config';
+import { beforeEach, describe, expect, it, vi } from 'vitest'
+
+import { sakumasConfig } from '@/features/api/prices/sakumas/config'
+import { CheerioScraper, parseCurrency } from '@/lib'
 
 function isArrayData<T>(data: T | T[] | undefined): data is T[] {
-	return Array.isArray(data);
+  return Array.isArray(data)
 }
 
-global.fetch = vi.fn();
+global.fetch = vi.fn()
 
 describe('Sakumas Unit Tests', () => {
-	beforeEach(() => {
-		vi.resetAllMocks();
-	});
+  beforeEach(() => {
+    vi.resetAllMocks()
+  })
 
-	it('should parse buyback/sell price from sakumas html selectors', async () => {
-		const mockHtml = `
+  it('should parse buyback/sell price from sakumas html selectors', async () => {
+    const mockHtml = `
       <html>
         <head><title>Sakumas</title></head>
         <body>
@@ -25,39 +26,40 @@ describe('Sakumas Unit Tests', () => {
           </div>
         </body>
       </html>
-    `;
+    `
 
-		vi.mocked(global.fetch).mockResolvedValueOnce({
-			ok: true,
-			status: 200,
-			text: async () => mockHtml,
-		} as Response);
+    vi.mocked(global.fetch).mockResolvedValueOnce({
+      ok: true,
+      status: 200,
+      text: async () => mockHtml,
+    } as Response)
 
-		const scraper = new CheerioScraper('sakumas', sakumasConfig);
-		const result = await scraper.scrape((raw) => ({
-			material: raw.material || 'gold',
-			materialType: raw.materialType || 'unknown',
-			buybackPrice: parseCurrency(raw.buybackPrice),
-			sellPrice: parseCurrency(raw.sellPrice),
-			weight: raw.weight ? Number(raw.weight) : 1,
-			weightUnit: raw.weightUnit || 'gr',
-		}));
+    const scraper = new CheerioScraper('sakumas', sakumasConfig)
 
-		expect(result.success).toBe(true);
-		expect(result.source).toBe('sakumas');
-		expect(result.currency).toBe('IDR');
-		expect(isArrayData(result.data)).toBe(true);
+    const result = await scraper.scrape((raw) => ({
+      material: raw.material || 'gold',
+      materialType: raw.materialType || 'unknown',
+      buybackPrice: parseCurrency(raw.buybackPrice),
+      sellPrice: parseCurrency(raw.sellPrice),
+      weight: raw.weight ? Number(raw.weight) : 1,
+      weightUnit: raw.weightUnit || 'gr',
+    }))
 
-		if (!isArrayData(result.data) || result.data.length === 0) {
-			throw new Error('Expected non-empty array data');
-		}
+    expect(result.success).toBe(true)
+    expect(result.source).toBe('sakumas')
+    expect(result.currency).toBe('IDR')
+    expect(isArrayData(result.data)).toBe(true)
 
-		const firstItem = result.data[0];
-		expect(firstItem.material).toBe('gold');
-		expect(firstItem.materialType).toBe('unknown');
-		expect(firstItem.sellPrice).toBe(979278);
-		expect(firstItem.buybackPrice).toBe(950755);
-		expect(firstItem.weight).toBe(1);
-		expect(firstItem.weightUnit).toBe('gr');
-	});
-});
+    if (!isArrayData(result.data) || result.data.length === 0) {
+      throw new Error('Expected non-empty array data')
+    }
+
+    const firstItem = result.data[0]
+    expect(firstItem.material).toBe('gold')
+    expect(firstItem.materialType).toBe('unknown')
+    expect(firstItem.sellPrice).toBe(979278)
+    expect(firstItem.buybackPrice).toBe(950755)
+    expect(firstItem.weight).toBe(1)
+    expect(firstItem.weightUnit).toBe('gr')
+  })
+})

@@ -1,1 +1,1 @@
-export { priceHistory } from './price-history';
+export { priceHistory } from './price-history'

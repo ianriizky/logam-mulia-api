@@ -1,20 +1,21 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { HtmlScraper, parseCurrency } from '../../../src/lib';
-import { hargaemasOrgConfig } from '../../../src/features/api/prices/hargaemas-org/config';
+import { describe, it, expect, vi, beforeEach } from 'vitest'
+
+import { hargaemasOrgConfig } from '@/features/api/prices/hargaemas-org/config'
+import { HtmlScraper, parseCurrency } from '@/lib'
 
 function isArrayData<T>(data: T | T[] | undefined): data is T[] {
-	return Array.isArray(data);
+  return Array.isArray(data)
 }
 
-global.fetch = vi.fn();
+global.fetch = vi.fn()
 
 describe('HargaEmas.org Integration Tests', () => {
-	beforeEach(() => {
-		vi.resetAllMocks();
-	});
+  beforeEach(() => {
+    vi.resetAllMocks()
+  })
 
-	it('should scrape sellPrice and buybackPrice from table rows', async () => {
-		const mockHtml = `
+  it('should scrape sellPrice and buybackPrice from table rows', async () => {
+    const mockHtml = `
 			<html>
 				<head><title>Harga Emas Hari Ini</title></head>
 				<body>
@@ -44,41 +45,42 @@ describe('HargaEmas.org Integration Tests', () => {
 					</table>
 				</body>
 			</html>
-		`;
+		`
 
-		vi.mocked(global.fetch).mockResolvedValueOnce({
-			ok: true,
-			status: 200,
-			text: async () => mockHtml,
-		} as Response);
+    vi.mocked(global.fetch).mockResolvedValueOnce({
+      ok: true,
+      status: 200,
+      text: async () => mockHtml,
+    } as Response)
 
-		const scraper = new HtmlScraper('hargaemas-org', hargaemasOrgConfig);
+    const scraper = new HtmlScraper('hargaemas-org', hargaemasOrgConfig)
 
-		const result = await scraper.scrape((raw) => ({
-			material: raw.material || 'gold',
-			materialType: raw.materialType || 'unknown',
-			buybackPrice: parseCurrency(raw.buybackPrice),
-			sellPrice: parseCurrency(raw.sellPrice),
-			weight: raw.weight ? Number(raw.weight) : 1,
-			weightUnit: raw.weightUnit || 'gr',
-		}));
+    const result = await scraper.scrape((raw) => ({
+      material: raw.material || 'gold',
+      materialType: raw.materialType || 'unknown',
+      buybackPrice: parseCurrency(raw.buybackPrice),
+      sellPrice: parseCurrency(raw.sellPrice),
+      weight: raw.weight ? Number(raw.weight) : 1,
+      weightUnit: raw.weightUnit || 'gr',
+    }))
 
-		expect(result.success).toBe(true);
-		expect(result.source).toBe('hargaemas-org');
-		expect(result.currency).toBe('IDR');
-		expect(isArrayData(result.data)).toBe(true);
+    expect(result.success).toBe(true)
+    expect(result.source).toBe('hargaemas-org')
+    expect(result.currency).toBe('IDR')
+    expect(isArrayData(result.data)).toBe(true)
 
-		if (!isArrayData(result.data) || result.data.length === 0) {
-			throw new Error('Expected non-empty array data');
-		}
+    if (!isArrayData(result.data) || result.data.length === 0) {
+      throw new Error('Expected non-empty array data')
+    }
 
-		const firstItem = result.data[0];
-		expect(firstItem).toMatchObject({
-			material: expect.any(String),
-			sellPrice: expect.any(Number),
-			weightUnit: expect.any(String),
-		});
+    const firstItem = result.data[0]
 
-		expect(firstItem.sellPrice).toBeGreaterThan(0);
-	});
-});
+    expect(firstItem).toMatchObject({
+      material: expect.any(String),
+      sellPrice: expect.any(Number),
+      weightUnit: expect.any(String),
+    })
+
+    expect(firstItem.sellPrice).toBeGreaterThan(0)
+  })
+})

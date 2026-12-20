@@ -1,8 +1,9 @@
-import { Hono } from 'hono';
-import { healthService } from './service';
+import { Hono } from 'hono'
 
-const app = new Hono();
+import { healthService } from './service'
 
-app.get('/', healthService.check);
+const app = new Hono()
 
-export default app;
+app.get('/', healthService.check)
+
+export default app

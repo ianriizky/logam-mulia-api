@@ -1,118 +1,175 @@
-import type { Bindings } from '../../../../types';
-import { parseCurrency } from '../../../../lib/utils/currency';
-import { JinaScraper, resolveJinaApiKeys } from '../../../../lib/scrapers/jina-scraper';
-import type { ScrapingOptions } from '../../../../lib/types/scraper.types';
-import { logammuliaConfig } from './config';
+import type { ScrapingOptions } from '@/lib/types/scraper.types'
+import type { Bindings } from '@/types'
 
-const HEADER_RE = /Berat.*Harga Dasar/i;
-const SEPARATOR_RE = /^\|[\s\-:|]+\|$/;
-const SECTION_RE = /^\|\s*([A-Za-z][\w ]*?)\s*\|$/;
-const ROW_RE = /^\|\s*([\d.]+)\s*gr\s*\|\s*([\d,]+)\s+\|\s*([\d,]+)/i;
+import { JinaScraper, resolveJinaApiKeys } from '@/lib/scrapers/jina-scraper'
+import { parseCurrency } from '@/lib/utils/currency'
+
+import { logammuliaConfig } from './config'
+
+const HEADER_RE = /Berat.*Harga Dasar/i
+const SEPARATOR_RE = /^\|[\s\-:|]+\|$/
+const SECTION_RE = /^\|\s*([A-Za-z][\w ]*?)\s*\|$/
+const ROW_RE = /^\|\s*([\d.]+)\s*gr\s*\|\s*([\d,]+)\s+\|\s*([\d,]+)/i
 
 export type LogamMuliaRow = {
-	material: string;
-	materialType: string;
-	weight: number;
-	weightUnit: string;
-	sellPrice: number;
-	buybackPrice: number | null;
+  material: string
+  materialType: string
+  weight: number
+  weightUnit: string
+  sellPrice: number
+  buybackPrice: number | null
 }
 
 export function parseLogamMuliaTable(markdown: string): LogamMuliaRow[] {
-	const lines = markdown.split('\n');
-	let inTable = false;
-	let section = '';
-	const rows: LogamMuliaRow[] = [];
+  const lines = markdown.split('\n')
+  let inTable = false
+  let section = ''
+  const rows: LogamMuliaRow[] = []
 
-	for (const line of lines) {
-		if (!inTable) {
-			if (HEADER_RE.test(line)) inTable = true;
-			continue;
-		}
+  for (const line of lines) {
+    if (!inTable) {
+      if (HEADER_RE.test(line)) inTable = true
+      continue
+    }
 
-		if (SEPARATOR_RE.test(line)) continue;
+    if (SEPARATOR_RE.test(line)) continue
 
-		const sec = line.match(SECTION_RE);
-		if (sec) {
-			section = sec[1].trim();
-			continue;
-		}
+    const sec = line.match(SECTION_RE)
 
-		const m = line.match(ROW_RE);
-		if (m) {
-			const lower = section.toLowerCase();
-			// Skip non-gold/silver tables (Liontin, etc.)
-			if (!lower.includes('emas') && !lower.includes('perak') && !lower.includes('batangan')) continue;
+    if (sec) {
+      section = sec[1].trim()
+      continue
+    }
 
-			rows.push({
-				material: lower.includes('perak') ? 'silver' : 'gold',
-				materialType: section,
-				weight: parseCurrency(m[1]),
-				weightUnit: 'gr',
-				sellPrice: parseCurrency(m[2]),
-				buybackPrice: null,
-			});
-		}
-	}
+    const m = line.match(ROW_RE)
 
-	return rows;
+    if (m) {
+      const lower = section.toLowerCase()
+      // Skip non-gold/silver tables (Liontin, etc.)
+      if (!lower.includes('emas') && !lower.includes('perak') && !lower.includes('batangan'))
+        continue
+
+      rows.push({
+        material: lower.includes('perak') ? 'silver' : 'gold',
+        materialType: section,
+        weight: parseCurrency(m[1]),
+        weightUnit: 'gr',
+        sellPrice: parseCurrency(m[2]),
+        buybackPrice: null,
+      })
+    }
+  }
+
+  return rows
 }
 
 function parsePriceList(markdown: string): LogamMuliaRow[] {
-	const lines = markdown.split('\n').map((line) => line.trim()).filter(Boolean);
-	const rows: LogamMuliaRow[] = [];
-	for (let i = 0; i < lines.length; i++) {
-		const section = lines[i];
-		if (section !== 'Emas Batangan' && section !== 'Perak Batangan') continue;
-		if (lines[i + 1] !== 'Daftar Harga' || lines[i + 2] !== 'Berat' || lines[i + 3] !== 'Harga Dasar' || !/^Harga .*P(?:Ph|PN)/i.test(lines[i + 4] ?? '')) continue;
-		i += 5;
-		while (i + 2 < lines.length) {
-			const weight = lines[i].match(/^(\d+(?:\.\d+)?)\s*gr$/i);
-			const base = lines[i + 1].match(/^Rp\s*([\d,.]+)$/i);
-			const taxed = lines[i + 2].match(/^Rp\s*([\d,.]+)$/i);
-			if (!weight || !base || !taxed) break;
-			const sellPrice = parseCurrency(base[1]);
-			if (sellPrice > 0 && Number(weight[1]) > 0) rows.push({ material: section === 'Emas Batangan' ? 'gold' : 'silver', materialType: section, weight: Number(weight[1]), weightUnit: 'gr', sellPrice, buybackPrice: null });
-			i += 3;
-		}
-		i--;
-	}
-	return rows;
+  const lines = markdown
+    .split('\n')
+    .map((line) => line.trim())
+    .filter(Boolean)
+
+  const rows: LogamMuliaRow[] = []
+
+  for (let i = 0; i < lines.length; i++) {
+    const section = lines[i]
+    if (section !== 'Emas Batangan' && section !== 'Perak Batangan') continue
+
+    if (
+      lines[i + 1] !== 'Daftar Harga' ||
+      lines[i + 2] !== 'Berat' ||
+      lines[i + 3] !== 'Harga Dasar' ||
+      !/^Harga .*P(?:Ph|PN)/i.test(lines[i + 4] ?? '')
+    )
+      continue
+
+    i += 5
+
+    while (i + 2 < lines.length) {
+      const weight = lines[i].match(/^(\d+(?:\.\d+)?)\s*gr$/i)
+      const base = lines[i + 1].match(/^Rp\s*([\d,.]+)$/i)
+      const taxed = lines[i + 2].match(/^Rp\s*([\d,.]+)$/i)
+      if (!weight || !base || !taxed) break
+      const sellPrice = parseCurrency(base[1])
+
+      if (sellPrice > 0 && Number(weight[1]) > 0)
+        rows.push({
+          material: section === 'Emas Batangan' ? 'gold' : 'silver',
+          materialType: section,
+          weight: Number(weight[1]),
+          weightUnit: 'gr',
+          sellPrice,
+          buybackPrice: null,
+        })
+
+      i += 3
+    }
+
+    i--
+  }
+
+  return rows
 }
 
 export type LogamMuliaFetchOrCacheScrapeResult = {
-	success: boolean;
-	data?: unknown;
-	error?: string;
-	timestamp: string;
-	source: string;
-	currency?: string;
-	inactive?: boolean;
-};
+  success: boolean
+  data?: unknown
+  error?: string
+  timestamp: string
+  source: string
+  currency?: string
+  inactive?: boolean
+}
 
 export async function scrapeLogamMuliaForFetchOrCache(
-	env: Bindings,
-	options?: ScrapingOptions,
+  env: Bindings,
+  options?: ScrapingOptions,
 ): Promise<LogamMuliaFetchOrCacheScrapeResult> {
-	const timestamp = new Date().toISOString();
+  const timestamp = new Date().toISOString()
 
-	if (!logammuliaConfig.active) {
-		return { success: false, error: 'inactive', timestamp, source: logammuliaConfig.name, currency: logammuliaConfig.currency, inactive: true };
-	}
+  if (!logammuliaConfig.active) {
+    return {
+      success: false,
+      error: 'inactive',
+      timestamp,
+      source: logammuliaConfig.name,
+      currency: logammuliaConfig.currency,
+      inactive: true,
+    }
+  }
 
-	try {
-		const scraper = new JinaScraper(resolveJinaApiKeys(env));
-		const { text } = await scraper.fetch(logammuliaConfig.url, options);
-		const rows = parseLogamMuliaTable(text);
-		if (rows.length === 0) rows.push(...parsePriceList(text));
+  try {
+    const scraper = new JinaScraper(resolveJinaApiKeys(env))
+    const { text } = await scraper.fetch(logammuliaConfig.url, options)
+    const rows = parseLogamMuliaTable(text)
+    if (rows.length === 0) rows.push(...parsePriceList(text))
 
-		if (rows.length === 0) {
-			return { success: false, error: 'No prices found in page content', timestamp, source: logammuliaConfig.name, currency: logammuliaConfig.currency };
-		}
+    if (rows.length === 0) {
+      return {
+        success: false,
+        error: 'No prices found in page content',
+        timestamp,
+        source: logammuliaConfig.name,
+        currency: logammuliaConfig.currency,
+      }
+    }
 
-		return { success: true, data: rows, timestamp, source: logammuliaConfig.name, currency: logammuliaConfig.currency };
-	} catch (error) {
-		const message = error instanceof Error ? error.message : 'Unknown error';
-		return { success: false, error: message, timestamp, source: logammuliaConfig.name, currency: logammuliaConfig.currency };
-	}
+    return {
+      success: true,
+      data: rows,
+      timestamp,
+      source: logammuliaConfig.name,
+      currency: logammuliaConfig.currency,
+    }
+  } catch (error) {
+    const message = error instanceof Error ? error.message : 'Unknown error'
+
+    return {
+      success: false,
+      error: message,
+      timestamp,
+      source: logammuliaConfig.name,
+      currency: logammuliaConfig.currency,
+    }
+  }
 }

@@ -1,8 +1,9 @@
-import { describe, expect, it } from 'vitest';
-import { parseLogamMuliaTable } from '../../../src/features/api/prices/logammulia/scrape';
+import { describe, expect, it } from 'vitest'
+
+import { parseLogamMuliaTable } from '@/features/api/prices/logammulia/scrape'
 
 describe('LogamMulia parseLogamMuliaTable', () => {
-	const mockJinaOutput = `Title: Harga Emas Hari Ini | Logam Mulia
+  const mockJinaOutput = `Title: Harga Emas Hari Ini | Logam Mulia
 
 URL Source: https://www.logammulia.com/harga-emas-hari-ini
 
@@ -51,76 +52,75 @@ Harga di-update setiap hari pkl. 08.30 WIB
 | 186.6 gr | 9,498,676 | 9,522,412 |
 | Perak Heritage Gift |
 | 1 oz | 1,770,005 | 1,774,430 |
-`;
+`
 
-	it('parses all gold and silver rows (23 items)', () => {
-		const rows = parseLogamMuliaTable(mockJinaOutput);
-		expect(rows).toHaveLength(23);
-	});
+  it('parses all gold and silver rows (23 items)', () => {
+    const rows = parseLogamMuliaTable(mockJinaOutput)
+    expect(rows).toHaveLength(23)
+  })
 
-	it('parses Emas Batangan 0.5 gr correctly', () => {
-		const rows = parseLogamMuliaTable(mockJinaOutput);
-		const item = rows.find(
-			(r) => r.materialType === 'Emas Batangan' && r.weight === 0.5,
-		)!;
-		expect(item).toBeDefined();
-		expect(item.material).toBe('gold');
-		expect(item.sellPrice).toBe(1365000);
-		expect(item.buybackPrice).toBeNull();
-		expect(item.weightUnit).toBe('gr');
-	});
+  it('parses Emas Batangan 0.5 gr correctly', () => {
+    const rows = parseLogamMuliaTable(mockJinaOutput)
+    const item = rows.find((r) => r.materialType === 'Emas Batangan' && r.weight === 0.5)
+    expect(item).toBeDefined()
+    if (!item) throw new Error('Expected price row to exist')
+    expect(item.material).toBe('gold')
+    expect(item.sellPrice).toBe(1365000)
+    expect(item.buybackPrice).toBeNull()
+    expect(item.weightUnit).toBe('gr')
+  })
 
-	it('parses Perak Murni 250 gr as silver', () => {
-		const rows = parseLogamMuliaTable(mockJinaOutput);
-		const item = rows.find(
-			(r) => r.materialType === 'Perak Murni' && r.weight === 250,
-		)!;
-		expect(item).toBeDefined();
-		expect(item.material).toBe('silver');
-		expect(item.sellPrice).toBe(10225000);
-	});
+  it('parses Perak Murni 250 gr as silver', () => {
+    const rows = parseLogamMuliaTable(mockJinaOutput)
+    const item = rows.find((r) => r.materialType === 'Perak Murni' && r.weight === 250)
+    expect(item).toBeDefined()
+    if (!item) throw new Error('Expected price row to exist')
+    expect(item.material).toBe('silver')
+    expect(item.sellPrice).toBe(10225000)
+  })
 
-	it('parses Emas Batangan Imlek 88 gr with large price', () => {
-		const rows = parseLogamMuliaTable(mockJinaOutput);
-		const item = rows.find(
-			(r) => r.materialType === 'Emas Batangan Imlek' && r.weight === 88,
-		)!;
-		expect(item).toBeDefined();
-		expect(item.material).toBe('gold');
-		expect(item.sellPrice).toBe(238137600);
-	});
+  it('parses Emas Batangan Imlek 88 gr with large price', () => {
+    const rows = parseLogamMuliaTable(mockJinaOutput)
+    const item = rows.find((r) => r.materialType === 'Emas Batangan Imlek' && r.weight === 88)
+    expect(item).toBeDefined()
+    if (!item) throw new Error('Expected price row to exist')
+    expect(item.material).toBe('gold')
+    expect(item.sellPrice).toBe(238137600)
+  })
 
-	it('separates sections correctly (12 Emas Batangan + 2 Gift + 1 Idul Fitri + 2 Imlek + 2 Batik + 2 Perak Murni + 2 Perak Heritage)', () => {
-		const rows = parseLogamMuliaTable(mockJinaOutput);
-		const counts: Record<string, number> = {};
-		for (const r of rows) {
-			counts[r.materialType] = (counts[r.materialType] || 0) + 1;
-		}
-		expect(counts['Emas Batangan']).toBe(12);
-		expect(counts['Emas Batangan Gift Series']).toBe(2);
-		expect(counts['Emas Batangan Selamat Idul Fitri']).toBe(1);
-		expect(counts['Emas Batangan Imlek']).toBe(2);
-		expect(counts['Emas Batangan Batik Seri III']).toBe(2);
-		expect(counts['Perak Murni']).toBe(2);
-		expect(counts['Perak Heritage']).toBe(2);
-	});
+  it('separates sections correctly (12 Emas Batangan + 2 Gift + 1 Idul Fitri + 2 Imlek + 2 Batik + 2 Perak Murni + 2 Perak Heritage)', () => {
+    const rows = parseLogamMuliaTable(mockJinaOutput)
+    const counts: Record<string, number> = {}
 
-	it('returns empty array for non-table content', () => {
-		const rows = parseLogamMuliaTable('Hello world\nNo table here');
-		expect(rows).toHaveLength(0);
-	});
+    for (const r of rows) {
+      counts[r.materialType] = (counts[r.materialType] || 0) + 1
+    }
 
-	it('returns empty array for table with Liontin only (non-gold/silver)', () => {
-		const input = `| Berat | Harga Dasar | Harga (+Pajak) |
+    expect(counts['Emas Batangan']).toBe(12)
+    expect(counts['Emas Batangan Gift Series']).toBe(2)
+    expect(counts['Emas Batangan Selamat Idul Fitri']).toBe(1)
+    expect(counts['Emas Batangan Imlek']).toBe(2)
+    expect(counts['Emas Batangan Batik Seri III']).toBe(2)
+    expect(counts['Perak Murni']).toBe(2)
+    expect(counts['Perak Heritage']).toBe(2)
+  })
+
+  it('returns empty array for non-table content', () => {
+    const rows = parseLogamMuliaTable('Hello world\nNo table here')
+    expect(rows).toHaveLength(0)
+  })
+
+  it('returns empty array for table with Liontin only (non-gold/silver)', () => {
+    const input = `| Berat | Harga Dasar | Harga (+Pajak) |
 | --- | --- | --- |
 | Liontin |
 | 1 gr | 2,630,000 | 2,636,575 |
 | Emas Batangan |
-| 0.5 gr | 1,365,000 | 1,368,413 |`;
+| 0.5 gr | 1,365,000 | 1,368,413 |`
 
-		const rows = parseLogamMuliaTable(input);
-		// Only Emas Batangan should be parsed, not Liontin
-		expect(rows).toHaveLength(1);
-		expect(rows[0].materialType).toBe('Emas Batangan');
-	});
-});
+    const rows = parseLogamMuliaTable(input)
+    // Only Emas Batangan should be parsed, not Liontin
+    expect(rows).toHaveLength(1)
+    expect(rows[0].materialType).toBe('Emas Batangan')
+  })
+})

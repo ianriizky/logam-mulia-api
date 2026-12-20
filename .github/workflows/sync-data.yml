@@ -3,7 +3,7 @@ name: Run Sync Data
 on:
   schedule:
     # 09:30 WIB (UTC+7) == 02:30 UTC
-    - cron: "30 2 * * *"
+    - cron: '30 2 * * *'
   workflow_dispatch:
 
 concurrency:

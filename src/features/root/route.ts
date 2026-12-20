@@ -1,27 +1,25 @@
-import { Hono } from 'hono';
+import { Hono } from 'hono'
 
-const app = new Hono();
+const app = new Hono()
 
 type RootResponse = {
-	message: string;
-	status: 'running';
-	data: {
-		contributors: string[];
-
-	};
-};
+  message: string
+  status: 'running'
+  data: {
+    contributors: string[]
+  }
+}
 
 app.get('/', (c) => {
-	const response: RootResponse = {
-		message: 'Welcome to Logam Mulia API',
-		status: 'running',
-		data: {
-			contributors: ['cacing69', 'dayatnhbtc'],
+  const response: RootResponse = {
+    message: 'Welcome to Logam Mulia API',
+    status: 'running',
+    data: {
+      contributors: ['cacing69', 'dayatnhbtc'],
+    },
+  }
 
-		},
-	};
+  return c.json(response)
+})
 
-	return c.json(response);
-});
-
-export default app;
+export default app

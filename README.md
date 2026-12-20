@@ -43,34 +43,34 @@ Dokumentasi interaktif OpenAPI 3.0 (auto-generated via `@hono/zod-openapi`) ters
 
 ## Endpoint yang Tersedia
 
-| Source | Status | Endpoint Terkini | Endpoint History | Cached |
-| ------ | :----: | ---------------- | ---------------- | :----: |
-| anekalogam | ✅ | [`/anekalogam`](https://logam-mulia-api.iamutaki.workers.dev/api/prices/anekalogam) | [`/anekalogam/history`](https://logam-mulia-api.iamutaki.workers.dev/api/prices/anekalogam/history) | ✅ |
-| antaremas | ✅ | `/api/prices/antaremas` | `/api/prices/antaremas/history` | ✅ |
-| hargaemas-org | ✅ | [`/hargaemas-org`](https://logam-mulia-api.iamutaki.workers.dev/api/prices/hargaemas-org) | [`/hargaemas-org/history`](https://logam-mulia-api.iamutaki.workers.dev/api/prices/hargaemas-org/history) | ✅ |
-| lakuemas | ✅ | [`/lakuemas`](https://logam-mulia-api.iamutaki.workers.dev/api/prices/lakuemas) | [`/lakuemas/history`](https://logam-mulia-api.iamutaki.workers.dev/api/prices/lakuemas/history) | ✅ |
-| sakumas | ✅ | [`/sakumas`](https://logam-mulia-api.iamutaki.workers.dev/api/prices/sakumas) | [`/sakumas/history`](https://logam-mulia-api.iamutaki.workers.dev/api/prices/sakumas/history) | ✅ |
-| kursdolar | ✅ | [`/kursdolar`](https://logam-mulia-api.iamutaki.workers.dev/api/prices/kursdolar) | [`/kursdolar/history`](https://logam-mulia-api.iamutaki.workers.dev/api/prices/kursdolar/history) | ✅ |
-| cermati | ✅ | [`/cermati`](https://logam-mulia-api.iamutaki.workers.dev/api/prices/cermati) | [`/cermati/history`](https://logam-mulia-api.iamutaki.workers.dev/api/prices/cermati/history) | ✅ |
-| indogold | ✅ | [`/indogold`](https://logam-mulia-api.iamutaki.workers.dev/api/prices/indogold) | [`/indogold/history`](https://logam-mulia-api.iamutaki.workers.dev/api/prices/indogold/history) | ✅ |
-| hargaemas-net | ✅ | [`/hargaemas-net`](https://logam-mulia-api.iamutaki.workers.dev/api/prices/hargaemas-net) | [`/hargaemas-net/history`](https://logam-mulia-api.iamutaki.workers.dev/api/prices/hargaemas-net/history) | ✅ |
-| hargaemas-com | ✅ | [`/hargaemas-com`](https://logam-mulia-api.iamutaki.workers.dev/api/prices/hargaemas-com) | [`/hargaemas-com/history`](https://logam-mulia-api.iamutaki.workers.dev/api/prices/hargaemas-com/history) | ✅ |
-| treasury | ✅ | [`/treasury`](https://logam-mulia-api.iamutaki.workers.dev/api/prices/treasury) | [`/treasury/history`](https://logam-mulia-api.iamutaki.workers.dev/api/prices/treasury/history) | ✅ |
-| logammulia | ✅ | [`/logammulia`](https://logam-mulia-api.iamutaki.workers.dev/api/prices/logammulia) | [`/logammulia/history`](https://logam-mulia-api.iamutaki.workers.dev/api/prices/logammulia/history) | ✅ |
-| emasku | ✅ | [`/emasku`](https://logam-mulia-api.iamutaki.workers.dev/api/prices/emasku) | [`/emasku/history`](https://logam-mulia-api.iamutaki.workers.dev/api/prices/emasku/history) | ✅ |
-| hartadinataabadi | ✅ | [`/hartadinataabadi`](https://logam-mulia-api.iamutaki.workers.dev/api/prices/hartadinataabadi) | [`/hartadinataabadi/history`](https://logam-mulia-api.iamutaki.workers.dev/api/prices/hartadinataabadi/history) | ✅ |
-| galeri24 | ✅ | [`/galeri24`](https://logam-mulia-api.iamutaki.workers.dev/api/prices/galeri24) | [`/galeri24/history`](https://logam-mulia-api.iamutaki.workers.dev/api/prices/galeri24/history) | ✅ |
-| sampoernagold | ✅ | [`/sampoernagold`](https://logam-mulia-api.iamutaki.workers.dev/api/prices/sampoernagold) | [`/sampoernagold/history`](https://logam-mulia-api.iamutaki.workers.dev/api/prices/sampoernagold/history) | ✅ |
-| bankbsi | ✅ | [`/bankbsi`](https://logam-mulia-api.iamutaki.workers.dev/api/prices/bankbsi) | [`/bankbsi/history`](https://logam-mulia-api.iamutaki.workers.dev/api/prices/bankbsi/history) | ✅ |
-| brankaslm | ✅ | [`/brankaslm`](https://logam-mulia-api.iamutaki.workers.dev/api/prices/brankaslm) | [`/brankaslm/history`](https://logam-mulia-api.iamutaki.workers.dev/api/prices/brankaslm/history) | ✅ |
-| pegadaian | ✅ | [`/pegadaian`](https://logam-mulia-api.iamutaki.workers.dev/api/prices/pegadaian) | [`/pegadaian/history`](https://logam-mulia-api.iamutaki.workers.dev/api/prices/pegadaian/history) | ✅ |
-| pluang | ✅ | [`/pluang`](https://logam-mulia-api.iamutaki.workers.dev/api/prices/pluang) | [`/pluang/history`](https://logam-mulia-api.iamutaki.workers.dev/api/prices/pluang/history) | ✅ |
+| Source           | Status | Endpoint Terkini                                                                                | Endpoint History                                                                                                | Cached |
+| ---------------- | :----: | ----------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- | :----: |
+| anekalogam       |   ✅   | [`/anekalogam`](https://logam-mulia-api.iamutaki.workers.dev/api/prices/anekalogam)             | [`/anekalogam/history`](https://logam-mulia-api.iamutaki.workers.dev/api/prices/anekalogam/history)             |   ✅   |
+| antaremas        |   ✅   | `/api/prices/antaremas`                                                                         | `/api/prices/antaremas/history`                                                                                 |   ✅   |
+| hargaemas-org    |   ✅   | [`/hargaemas-org`](https://logam-mulia-api.iamutaki.workers.dev/api/prices/hargaemas-org)       | [`/hargaemas-org/history`](https://logam-mulia-api.iamutaki.workers.dev/api/prices/hargaemas-org/history)       |   ✅   |
+| lakuemas         |   ✅   | [`/lakuemas`](https://logam-mulia-api.iamutaki.workers.dev/api/prices/lakuemas)                 | [`/lakuemas/history`](https://logam-mulia-api.iamutaki.workers.dev/api/prices/lakuemas/history)                 |   ✅   |
+| sakumas          |   ✅   | [`/sakumas`](https://logam-mulia-api.iamutaki.workers.dev/api/prices/sakumas)                   | [`/sakumas/history`](https://logam-mulia-api.iamutaki.workers.dev/api/prices/sakumas/history)                   |   ✅   |
+| kursdolar        |   ✅   | [`/kursdolar`](https://logam-mulia-api.iamutaki.workers.dev/api/prices/kursdolar)               | [`/kursdolar/history`](https://logam-mulia-api.iamutaki.workers.dev/api/prices/kursdolar/history)               |   ✅   |
+| cermati          |   ✅   | [`/cermati`](https://logam-mulia-api.iamutaki.workers.dev/api/prices/cermati)                   | [`/cermati/history`](https://logam-mulia-api.iamutaki.workers.dev/api/prices/cermati/history)                   |   ✅   |
+| indogold         |   ✅   | [`/indogold`](https://logam-mulia-api.iamutaki.workers.dev/api/prices/indogold)                 | [`/indogold/history`](https://logam-mulia-api.iamutaki.workers.dev/api/prices/indogold/history)                 |   ✅   |
+| hargaemas-net    |   ✅   | [`/hargaemas-net`](https://logam-mulia-api.iamutaki.workers.dev/api/prices/hargaemas-net)       | [`/hargaemas-net/history`](https://logam-mulia-api.iamutaki.workers.dev/api/prices/hargaemas-net/history)       |   ✅   |
+| hargaemas-com    |   ✅   | [`/hargaemas-com`](https://logam-mulia-api.iamutaki.workers.dev/api/prices/hargaemas-com)       | [`/hargaemas-com/history`](https://logam-mulia-api.iamutaki.workers.dev/api/prices/hargaemas-com/history)       |   ✅   |
+| treasury         |   ✅   | [`/treasury`](https://logam-mulia-api.iamutaki.workers.dev/api/prices/treasury)                 | [`/treasury/history`](https://logam-mulia-api.iamutaki.workers.dev/api/prices/treasury/history)                 |   ✅   |
+| logammulia       |   ✅   | [`/logammulia`](https://logam-mulia-api.iamutaki.workers.dev/api/prices/logammulia)             | [`/logammulia/history`](https://logam-mulia-api.iamutaki.workers.dev/api/prices/logammulia/history)             |   ✅   |
+| emasku           |   ✅   | [`/emasku`](https://logam-mulia-api.iamutaki.workers.dev/api/prices/emasku)                     | [`/emasku/history`](https://logam-mulia-api.iamutaki.workers.dev/api/prices/emasku/history)                     |   ✅   |
+| hartadinataabadi |   ✅   | [`/hartadinataabadi`](https://logam-mulia-api.iamutaki.workers.dev/api/prices/hartadinataabadi) | [`/hartadinataabadi/history`](https://logam-mulia-api.iamutaki.workers.dev/api/prices/hartadinataabadi/history) |   ✅   |
+| galeri24         |   ✅   | [`/galeri24`](https://logam-mulia-api.iamutaki.workers.dev/api/prices/galeri24)                 | [`/galeri24/history`](https://logam-mulia-api.iamutaki.workers.dev/api/prices/galeri24/history)                 |   ✅   |
+| sampoernagold    |   ✅   | [`/sampoernagold`](https://logam-mulia-api.iamutaki.workers.dev/api/prices/sampoernagold)       | [`/sampoernagold/history`](https://logam-mulia-api.iamutaki.workers.dev/api/prices/sampoernagold/history)       |   ✅   |
+| bankbsi          |   ✅   | [`/bankbsi`](https://logam-mulia-api.iamutaki.workers.dev/api/prices/bankbsi)                   | [`/bankbsi/history`](https://logam-mulia-api.iamutaki.workers.dev/api/prices/bankbsi/history)                   |   ✅   |
+| brankaslm        |   ✅   | [`/brankaslm`](https://logam-mulia-api.iamutaki.workers.dev/api/prices/brankaslm)               | [`/brankaslm/history`](https://logam-mulia-api.iamutaki.workers.dev/api/prices/brankaslm/history)               |   ✅   |
+| pegadaian        |   ✅   | [`/pegadaian`](https://logam-mulia-api.iamutaki.workers.dev/api/prices/pegadaian)               | [`/pegadaian/history`](https://logam-mulia-api.iamutaki.workers.dev/api/prices/pegadaian/history)               |   ✅   |
+| pluang           |   ✅   | [`/pluang`](https://logam-mulia-api.iamutaki.workers.dev/api/prices/pluang)                     | [`/pluang/history`](https://logam-mulia-api.iamutaki.workers.dev/api/prices/pluang/history)                     |   ✅   |
 
 ## Endpoint News
 
-| Source | Status | Endpoint Terkini | Detail | Cached |
-| ------ | :----: | ---------------- | ------ | :----: |
-| investor-id | ✅ | [`/news/investor-id`](https://logam-mulia-api.iamutaki.workers.dev/api/news/investor-id) | [`/news/investor-id/detail?url=`](https://logam-mulia-api.iamutaki.workers.dev/api/news/investor-id/detail) | ❌ |
+| Source      | Status | Endpoint Terkini                                                                         | Detail                                                                                                      | Cached |
+| ----------- | :----: | ---------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- | :----: |
+| investor-id |   ✅   | [`/news/investor-id`](https://logam-mulia-api.iamutaki.workers.dev/api/news/investor-id) | [`/news/investor-id/detail?url=`](https://logam-mulia-api.iamutaki.workers.dev/api/news/investor-id/detail) |   ❌   |
 
 ### Format Response News
 
@@ -190,12 +190,12 @@ curl -X GET "https://logam-mulia-api.iamutaki.workers.dev/api/prices/galeri24/hi
 
 ## Parameter Query (History)
 
-| Param | Tipe | Keterangan |
-| ----- | ---- | ---------- |
-| `page` | int | Nomor halaman pagination. |
-| `length` | int | Jumlah item per halaman (maks. `1000`). |
-| `weight` | int | Filter berdasarkan berat (mis. `1`, `5`, `10`). |
-| `material` | string | Filter berdasarkan jenis logam (mis. `gold`, `silver`). |
+| Param          | Tipe   | Keterangan                                                           |
+| -------------- | ------ | -------------------------------------------------------------------- |
+| `page`         | int    | Nomor halaman pagination.                                            |
+| `length`       | int    | Jumlah item per halaman (maks. `1000`).                              |
+| `weight`       | int    | Filter berdasarkan berat (mis. `1`, `5`, `10`).                      |
+| `material`     | string | Filter berdasarkan jenis logam (mis. `gold`, `silver`).              |
 | `materialType` | string | Filter berdasarkan tipe material (mis. `ANTAM`, `UBS`, `GALERI 24`). |
 
 ## Tech Stack
@@ -235,7 +235,13 @@ Kontribusi dalam bentuk apa pun sangat kami hargai! Anda dapat membantu dengan c
 3. Melaporkan _bug_ atau memberi saran melalui [Issues](https://github.com/iamutaki/logam-mulia-api/issues).
 4. Memperbaiki dokumentasi atau contoh penggunaan.
 
-Sebelum mengirim PR, mohon pastikan kode lulus _test_ lokal (`npm run test`) dan ikuti _style_ yang sudah ada di repo. Terima kasih banyak atas waktu dan kontribusi Anda - proyek ini berkembang berkat dukungan komunitas!
+Sebelum mengirim PR, mohon pastikan kode lulus _test_ lokal (`bun run test`) dan ikuti _style_ yang sudah ada di repo. Terima kasih banyak atas waktu dan kontribusi Anda - proyek ini berkembang berkat dukungan komunitas!
+
+### Lint dan format
+
+Jalankan `bun install` untuk memasang dependensi dan Git hook. Jika hook belum terpasang, jalankan `bun run hooks:install`.
+Gunakan `bun run lint` atau `bun run lint:fix` untuk lint, serta `bun run format:check` atau `bun run format` untuk format.
+Pre-commit memformat dan memperbaiki file yang sudah di-stage.
 
 ## Lisensi
 

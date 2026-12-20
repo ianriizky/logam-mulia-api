@@ -1,6 +1,3 @@
--- Skema final + reset bersih (selaras D1).
-DROP TABLE IF EXISTS price_history;
-
 CREATE TABLE `price_history` (
 	`id` integer PRIMARY KEY AUTOINCREMENT NOT NULL,
 	`source` text NOT NULL,
@@ -13,8 +10,8 @@ CREATE TABLE `price_history` (
 	`currency` text DEFAULT 'IDR' NOT NULL,
 	`recorded_date` text NOT NULL,
 	`created_at` text NOT NULL,
-	`line_key` text DEFAULT '' NOT NULL,
-	UNIQUE (`source`, `recorded_date`, `material_type`, `weight`, `weight_unit`, `line_key`)
+	`line_key` text DEFAULT '' NOT NULL
 );
-
-CREATE INDEX `idx_history_source_recorded_date` ON `price_history` (`source`, `recorded_date`);
+--> statement-breakpoint
+CREATE UNIQUE INDEX `ux_price_history_source_day_material` ON `price_history` (`source`,`recorded_date`,`material_type`,`weight`,`weight_unit`,`line_key`);--> statement-breakpoint
+CREATE INDEX `idx_history_source_recorded_date` ON `price_history` (`source`,`recorded_date`);
